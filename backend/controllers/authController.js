@@ -4,6 +4,7 @@ import { hashPassword, verifyPassword, hashToken } from '../services/password.js
 import { mailConfigured, sendResetEmail } from '../services/mail.js';
 import { fail, send } from '../utils/http.js';
 import { text } from '../validators/input.js';
+import { validateAvatarDataUrl } from '../validators/profileAvatar.js';
 
 const cookieOptions = () => ({
   httpOnly: true,
@@ -49,9 +50,12 @@ export async function logout(req, res) {
   send(res, null);
 }
 export async function profile(req, res) {
+  const updates = { name: text(req.body, 'name', 2, 80), phone: text(req.body, 'phone') };
+  if (req.body?.avatar !== undefined)
+    updates.avatar = validateAvatarDataUrl(req.body.avatar);
   const user = await User.findByIdAndUpdate(
     req.user.id,
-    { name: text(req.body, 'name', 2, 80), phone: text(req.body, 'phone') },
+    updates,
     { returnDocument: 'after', runValidators: true },
   );
   send(res, user);

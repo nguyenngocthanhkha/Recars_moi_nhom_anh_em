@@ -1,4 +1,4 @@
-import { Badge, Button, Confirm, Empty, Field, Modal, PageTitle } from '../../components/common/UI';
+import { Badge, Button, Checkbox, Confirm, Empty, Field, Modal, PageTitle } from '../../components/common/UI';
 import { money, shortDate } from '../../utils/booking';
 import Pagination from './Pagination';
 import useEntityManager from './useEntityManager';
@@ -193,14 +193,13 @@ export default function EntityManager({ section }) {
                   ['self', 'Tự lái'],
                   ['driver', 'Có tài xế'],
                 ].map(([key, label]) => (
-                  <label key={key} className="checkbox">
-                    <input
-                      type="checkbox"
-                      name={`mode-${key}`}
-                      defaultChecked={!editing.modes || editing.modes.includes(key)}
-                    />
+                  <Checkbox
+                    key={key}
+                    name={`mode-${key}`}
+                    defaultChecked={!editing.modes || editing.modes.includes(key)}
+                  >
                     {label}
-                  </label>
+                  </Checkbox>
                 ))}
               </div>
             )}

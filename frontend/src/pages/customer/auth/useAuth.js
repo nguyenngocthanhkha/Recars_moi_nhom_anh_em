@@ -40,14 +40,14 @@ export default function useAuth({ type, params }) {
         // Đăng ký/đăng nhập; backend cấp cookie rồi frontend tải lại tài khoản.
         await api(register ? '/auth/register' : '/auth/login', { method: 'POST', body: values });
         const fresh = await refresh();
-        // Ưu tiên trang khách muốn quay lại; nếu không có thì đến Admin/tài khoản.
+        // Ưu tiên trang khách muốn quay lại; nếu không có thì về trang chủ.
         const next = params.get('next');
         navigate(
           next?.startsWith('/') && !next.startsWith('//')
             ? next
             : fresh.user?.role === 'admin'
               ? '/admin'
-              : '/account',
+              : '/',
         );
         notify(register ? 'Đã tạo tài khoản.' : 'Đăng nhập thành công.');
       }

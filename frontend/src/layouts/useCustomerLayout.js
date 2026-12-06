@@ -12,6 +12,7 @@ export default function useCustomerLayout({ children, path }) {
   const links = [
     ['/', 'Trang chủ'],
     ['/cars', 'Danh sách xe'],
+    ['/map', 'Bản đồ'],
     ['/about', 'Giới thiệu'],
     ['/contact', 'Liên hệ'],
   ];

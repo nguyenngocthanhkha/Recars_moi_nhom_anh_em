@@ -6,11 +6,13 @@ import Dashboard from './Dashboard';
 import AdminBookings from './AdminBookings';
 import EntityManager from './EntityManager';
 import Payments from './Payments';
+import useTheme from '../../hooks/useTheme';
 
 // Gate giao diện dựa vào phiên thật; backend kiểm tra quyền ở mọi API quản trị.
 export default function Admin({ section = 'dashboard' }) {
   // Hook cho biết tài khoản có quyền Admin và cung cấp hàm đăng nhập/đăng xuất.
   const { entered, enter, user, logout } = useAdminAccess();
+  const { theme, toggleTheme } = useTheme();
   // Chưa có quyền Admin thì hiện lời mời đăng nhập, không dựng nội dung quản trị.
   if (!entered)
     return (
@@ -65,12 +67,22 @@ export default function Admin({ section = 'dashboard' }) {
             <span className="muted">Không gian làm việc / </span>
             <strong>{sections.find(([key]) => key === section)?.[2]}</strong>
           </div>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'}
+            aria-pressed={theme === 'dark'}
+            title={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+            <span>{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
+          </button>
           <div className="admin-person">
             <span className="badge confirmed">Quản trị hệ thống</span>
             <span className="avatar">{user.name.charAt(0)}</span>
             <div>
               <strong>{user.name}</strong>
-              <small>Nhóm anh em</small>
             </div>
           </div>
         </header>

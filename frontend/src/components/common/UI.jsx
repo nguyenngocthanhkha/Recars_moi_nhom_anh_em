@@ -21,6 +21,9 @@ const paths = {
   phone: 'm5 3 4 4-3 3c2 4 4 6 8 8l3-3 4 4c-5 8-22-9-16-16Z',
   mail: 'M2 5h20v14H2zM2 5l10 8L22 5',
   chevron: 'm9 5 7 7-7 7',
+  chat: 'M3 5h18v12H9l-6 4v-4H3V5Zm4 5h10M7 13h6',
+  moon: 'M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.6 8.6 0 1 0 11 11Z',
+  sun: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
 };
 // Chọn nét vẽ theo name để dựng biểu tượng SVG với kích thước size.
 export function Icon({ name = 'car', size = 20, ...props }) {
@@ -64,6 +67,14 @@ export function Field({ label, error, children, ...props }) {
     <label className="field">
       <span>{label}</span>
       {children || <input {...props} />} {error && <small className="error">{error}</small>}
+    </label>
+  );
+}
+export function Checkbox({ children, className = '', ...props }) {
+  return (
+    <label className={`checkbox ${className}`.trim()}>
+      <input type="checkbox" {...props} />
+      <span>{children}</span>
     </label>
   );
 }

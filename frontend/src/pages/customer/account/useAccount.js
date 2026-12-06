@@ -7,6 +7,7 @@ import { navigate } from '../../../hooks/useLocation';
 export default function useAccount({ section = 'profile' }) {
   // Nhận tài khoản/dữ liệu chung; lưu đơn đang xem, hủy hoặc đánh giá trong hộp thoại.
   const { data, refresh, update, add, notify } = useApp();
+  const [avatar, setAvatar] = useState(data.user?.avatar || '');
   const [detailItem, setDetail] = useState(null);
   const [cancel, setCancel] = useState(null);
   const [review, setReview] = useState(null);
@@ -28,6 +29,40 @@ export default function useAccount({ section = 'profile' }) {
   };
   // Dùng phiên bản đơn mới nhất khi dữ liệu được tải lại trong lúc xem chi tiết.
   const detail = data.bookings.find((item) => item.id === detailItem?.id) || detailItem;
+
+  const selectAvatar = async (event) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
+        throw new Error('Chọn ảnh JPG, PNG hoặc WebP.');
+      if (file.size > 5 * 1024 * 1024) throw new Error('Ảnh cần nhỏ hơn 5 MB.');
+
+      const bitmap = await createImageBitmap(file);
+      try {
+        const scale = Math.min(1, 320 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Không thể xử lý ảnh trên trình duyệt này.');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const encoded = canvas.toDataURL('image/jpeg', 0.8);
+        if (encoded.length > 82 * 1024)
+          throw new Error('Ảnh sau khi nén vẫn quá lớn. Vui lòng chọn ảnh khác.');
+        setAvatar(encoded);
+      } finally {
+        bitmap.close();
+      }
+    } catch (error) {
+      notify(error.message || 'Không thể xử lý ảnh đại diện.');
+    } finally {
+      input.value = '';
+    }
+  };
 
   // Gửi họ tên/số điện thoại qua API rồi tải lại để cập nhật màn hình.
   const saveProfile = async (event) => {
@@ -104,6 +139,9 @@ export default function useAccount({ section = 'profile' }) {
     filter,
     setFilter,
     user,
+    avatar,
+    setAvatar,
+    selectAvatar,
     list,
     titles,
     saveProfile,

@@ -1,15 +1,12 @@
 import { useApp } from '../../context/AppContext';
-import { money } from '../../utils/booking';
+import { money, recordedRevenue } from '../../utils/booking';
 
 // Hook quản lý dữ liệu và sự kiện; không chứa mã hiển thị JSX.
 export default function useDashboard() {
   const { data } = useApp();
   const orders = data.bookings;
   // Cộng cọc đã xác nhận và tiền còn lại đã ghi nhận của từng đơn để hiển thị thống kê.
-  const revenue = orders.reduce(
-    (sum, b) => sum + (b.depositPaid ? b.deposit : 0) + (b.balancePaid ? b.remaining : 0),
-    0,
-  );
+  const revenue = recordedRevenue(orders);
   // Mỗi dòng tạo một ô thống kê gồm biểu tượng, tên chỉ số và giá trị.
   const stats = [
     ['car', 'Tổng số xe', data.cars.length],

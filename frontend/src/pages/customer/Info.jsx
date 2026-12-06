@@ -42,14 +42,14 @@ export default function Info({ type }) {
           </form>
           <aside className="panel">
             <Icon name="pin" size={32} />
-            <h2>Nhóm anh em</h2>
+            <h2>Đội ngũ phát triển ReCars</h2>
             <p>
               Khoa Công nghệ thông tin
               <br />
               Trường Đại học Quy Nhơn
             </p>
             <hr />
-            <h3>Email của nhóm</h3>
+            <h3>Email liên hệ</h3>
             <p className="muted">{contactEmail || 'Địa chỉ liên hệ sẽ được nhóm cập nhật.'}</p>
             <Link to="/guide" className="text-link">
               Xem hướng dẫn thuê xe
@@ -63,7 +63,7 @@ export default function Info({ type }) {
     return (
       <div className="container page">
         <PageTitle
-          eyebrow="NHÓM ANH EM · RECARS"
+          eyebrow="RECARS · GIỚI THIỆU"
           title="Design System"
           text="Các quy chuẩn dùng chung cho Customer và Admin."
         />
@@ -73,16 +73,16 @@ export default function Info({ type }) {
           <h2>Bảng màu</h2>
           <div className="swatches">
             {[
-              ['Warm Ivory', '#F5F1E9'],
-              ['Soft White', '#FFFEFB'],
-              ['Sand Beige', '#D8CBB9'],
-              ['Warm Taupe', '#A99A87'],
-              ['Burnt Orange', '#B66D45'],
-              ['Deep Graphite', '#343330'],
-              ['Soft Charcoal', '#625E57'],
-              ['Light Border', '#E6DFD5'],
-              ['Success Green', '#4C805F'],
-              ['Error Red', '#C94C45'],
+              ['Primary Blue', '#2563EB'],
+              ['Primary Dark', '#1E40AF'],
+              ['Light Blue', '#EFF6FF'],
+              ['Background', '#F8FAFC'],
+              ['White', '#FFFFFF'],
+              ['Text', '#1E293B'],
+              ['Secondary Text', '#64748B'],
+              ['Border', '#E2E8F0'],
+              ['Success Green', '#047857'],
+              ['Error Red', '#BE123C'],
             ].map(([name, hex]) => (
               <div key={name}>
                 <span style={{ background: hex }} />
@@ -126,21 +126,21 @@ export default function Info({ type }) {
   // Nội dung tĩnh theo từng trang; [type] lấy đúng mục about, guide hoặc policy.
   const content = {
     about: {
-      eyebrow: 'NHÓM ANH EM · RECARS',
+      eyebrow: 'RECARS · GIỚI THIỆU',
       title: 'Đi theo cách của bạn.',
       text: 'Một nền tảng giúp việc tìm kiếm và đặt thuê xe trở nên rõ ràng, thuận tiện hơn.',
       blocks: [
         [
           'Về ReCars',
-          'ReCars là đồ án nền tảng cho thuê xe trực tuyến của Nhóm anh em, Khoa Công nghệ thông tin, Trường Đại học Quy Nhơn. Website hướng đến hai lựa chọn: thuê xe tự lái và thuê xe có tài xế.',
+          'ReCars là nền tảng cho thuê xe trực tuyến được xây dựng như một đồ án của nhóm sinh viên Khoa Công nghệ thông tin, Trường Đại học Quy Nhơn. Hệ thống hướng đến việc giúp khách hàng tìm và đặt xe tự lái hoặc xe có tài xế thuận tiện hơn.',
         ],
         [
           'Một trải nghiệm thống nhất',
-          'Từ tìm xe, xem thông tin, đặt chuyến đi đến theo dõi thanh toán và đánh giá, mọi bước được sắp xếp trong cùng một trải nghiệm.',
+          'Từ tìm xe theo nhu cầu, xem thông tin và chi phí, gửi yêu cầu đặt xe đến theo dõi trạng thái đơn trong tài khoản — các bước được sắp xếp trong một nơi. Với chuyến đi có tài xế, thông tin phân công được cập nhật sau khi đơn đáp ứng điều kiện.',
         ],
         [
           'Minh bạch từ đầu',
-          'Chi phí thuê xe, phí tài xế, tiền cọc và số tiền còn lại được hiển thị riêng để khách hàng kiểm tra trước khi xác nhận.',
+          'Giá thuê, phí tài xế, tiền cọc và khoản còn lại được tách bạch để khách dễ kiểm tra trước khi xác nhận. Website hiện phục vụ mục đích trình diễn và kiểm thử; dữ liệu xe là dữ liệu minh họa, còn SePay Sandbox được dùng cho giao dịch thử nghiệm.',
         ],
       ],
     },
@@ -194,7 +194,7 @@ export default function Info({ type }) {
         ],
         [
           'Môi trường thanh toán',
-          'Website sử dụng VNPAY Sandbox cho giao dịch thử nghiệm. Khi cổng thanh toán chưa được cấu hình, hệ thống sẽ thông báo và không cho tạo giao dịch.',
+          'Website sử dụng SePay Sandbox cho giao dịch thử nghiệm. Khi cổng thanh toán chưa được cấu hình, hệ thống sẽ thông báo và không cho tạo giao dịch.',
         ],
       ],
     },

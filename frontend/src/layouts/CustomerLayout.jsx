@@ -1,17 +1,20 @@
 import { Icon, Link } from '../components/common/UI';
 import useCustomerLayout from './useCustomerLayout';
+import { useState } from 'react';
+import { api } from '../services/api';
+import useTheme from '../hooks/useTheme';
 
 // Logo dạng vector hiển thị rõ ở cả màn hình nhỏ và màn hình lớn.
 // Logo dùng chung, bấm vào sẽ về trang chủ.
 export function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="NHÓM ANH EM – ReCars, trang chủ">
+    <Link to="/" className="logo" aria-label="ReCars, trang chủ">
       <span className="logo-mark">
         <Icon name="car" size={32} />
       </span>
       <span>
-        <strong>NHÓM ANH EM</strong>
-        <small>ReCars · Car Rental Service</small>
+        <strong>ReCars</strong>
+        <small>THUÊ XE · QUY NHƠN</small>
       </span>
     </Link>
   );
@@ -22,6 +25,36 @@ export function Logo() {
 export default function CustomerLayout({ children, path }) {
   // Nhận dữ liệu và hàm xử lý từ hook, bên dưới chỉ dựng giao diện.
   const { data, open, setOpen, links, logout } = useCustomerLayout({ children, path });
+  const { theme, toggleTheme } = useTheme();
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatBusy, setChatBusy] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      role: 'assistant',
+      text: 'Chào bạn! Mình là trợ lý ReCars. Mình có thể hướng dẫn đặt xe, thanh toán từng bước hoặc tư vấn xe trong danh mục hiện có. Mình chỉ hỗ trợ các nội dung thuộc website ReCars nhé.',
+    },
+  ]);
+
+  const sendChat = async (event) => {
+    event.preventDefault();
+    const message = chatInput.trim();
+    if (!message || chatBusy) return;
+    setMessages((old) => [...old, { role: 'user', text: message }]);
+    setChatInput('');
+    setChatBusy(true);
+    try {
+      const result = await api('/chat', { method: 'POST', body: { message } });
+      setMessages((old) => [...old, { role: 'assistant', text: result.reply }]);
+    } catch (error) {
+      setMessages((old) => [
+        ...old,
+        { role: 'assistant', text: error.message || 'Chatbox tạm thời không khả dụng.' },
+      ]);
+    } finally {
+      setChatBusy(false);
+    }
+  };
 
   return (
     <>
@@ -57,10 +90,27 @@ export default function CustomerLayout({ children, path }) {
           </nav>
           {/* Đã đăng nhập thì hiện tài khoản; chưa đăng nhập thì hiện nút đăng nhập/đăng ký. */}
           <div className="header-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'}
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'}
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+              <span>{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
+            </button>
             {data.user ? (
               <details className="account-menu">
                 <summary className="account-link">
-                  <span className="avatar">{data.user.name.charAt(0)}</span>
+                  <span className="avatar">
+                    {data.user.avatar ? (
+                      <img src={data.user.avatar} alt="" />
+                    ) : (
+                      data.user.name.charAt(0)
+                    )}
+                  </span>
                   <span>Tài khoản</span>
                 </summary>
                 <div>
@@ -101,6 +151,7 @@ export default function CustomerLayout({ children, path }) {
             <h4>Khám phá</h4>
             <Link to="/cars">Thuê xe tự lái</Link>
             <Link to="/cars?mode=driver">Thuê xe có tài xế</Link>
+            <Link to="/map">Bản đồ điểm nhận/trả xe</Link>
             <Link to="/about">Về ReCars</Link>
           </div>
           <div>
@@ -110,22 +161,59 @@ export default function CustomerLayout({ children, path }) {
             <Link to="/contact">Liên hệ hỗ trợ</Link>
           </div>
           <div>
-            <h4>Nhóm anh em</h4>
+            <h4>Đội ngũ phát triển</h4>
             <p>
               Khoa Công nghệ thông tin
               <br />
               Trường Đại học Quy Nhơn
             </p>
-            <Link to="/contact">Thông tin liên hệ của nhóm</Link>
+            <Link to="/contact">Liên hệ với nhóm phát triển</Link>
             <Link to="/admin">Quản trị hệ thống</Link>
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} ReCars · NHÓM ANH EM</span>
+          <span>© {new Date().getFullYear()} ReCars</span>
           <span>Đồ án giao diện · Dữ liệu & hình ảnh minh họa</span>
           <Link to="/design-system">Design System</Link>
         </div>
       </footer>
+      <div className={`chatbox ${chatOpen ? 'open' : ''}`} aria-label="Hỗ trợ ReCars">
+        {chatOpen && (
+          <div className="chatbox-panel">
+            <div className="chatbox-header">
+              <div>
+                <strong>Trợ lý ReCars</strong>
+                <small>Hỗ trợ dịch vụ thuê xe</small>
+              </div>
+              <button type="button" aria-label="Đóng chat" onClick={() => setChatOpen(false)}>×</button>
+            </div>
+            <div className="chatbox-messages" role="log" aria-live="polite">
+              {messages.map((message, index) => (
+                <p key={index} className={message.role}>{message.text}</p>
+              ))}
+              {chatBusy && <p className="assistant">Đang trả lời…</p>}
+            </div>
+            <form className="chatbox-form" onSubmit={sendChat}>
+              <input
+                value={chatInput}
+                onChange={(event) => setChatInput(event.target.value)}
+                placeholder="Hỏi về xe, đặt xe, thanh toán…"
+                maxLength={1000}
+                aria-label="Nội dung chat"
+              />
+              <button type="submit" disabled={chatBusy || !chatInput.trim()} aria-label="Gửi">➤</button>
+            </form>
+          </div>
+        )}
+        <button
+          className="chatbox-toggle"
+          type="button"
+          aria-label={chatOpen ? 'Đóng hỗ trợ ReCars' : 'Mở hỗ trợ ReCars'}
+          onClick={() => setChatOpen(!chatOpen)}
+        >
+          <Icon name="chat" size={24} />
+        </button>
+      </div>
     </>
   );
 }

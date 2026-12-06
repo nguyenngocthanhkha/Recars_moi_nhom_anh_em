@@ -31,10 +31,12 @@ export function requireAdmin(req, res, next) {
 
 // Chống request thay đổi dữ liệu từ website khác; Thunder Client không gửi Origin vẫn dùng được.
 export function protectOrigin(req, res, next) {
+  const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
   const allowed = [
-    process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    clientOrigin,
     process.env.API_ORIGIN || 'http://localhost:5000',
   ];
+  if (clientOrigin === 'http://localhost:5173') allowed.push('http://127.0.0.1:5173');
   if (
     !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
     req.headers.origin &&

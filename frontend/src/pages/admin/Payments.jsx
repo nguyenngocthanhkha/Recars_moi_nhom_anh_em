@@ -55,7 +55,7 @@ export default function Payments() {
                     <td>
                       {item.id}
                       <small>{item.bookingId}</small>
-                      <small>VNPAY: {item.transactionNo || 'Chưa có'}</small>
+                      <small>Mã nhà cung cấp: {item.transactionNo || 'Chưa có'}</small>
                     </td>
                     <td>{money(item.amount)}</td>
                     <td>
@@ -81,7 +81,7 @@ export default function Payments() {
         ) : (
           <Empty
             title="Chưa có giao dịch phù hợp"
-            text="Giao dịch được tạo khi khách chuyển sang VNPAY."
+            text="Giao dịch được tạo khi khách chuyển sang SePay."
           />
         )}
         <Pagination count={records.length} page={page} setPage={setPage} />

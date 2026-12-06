@@ -21,6 +21,7 @@ router.get('/bootstrap', catalog.bootstrap);
 router.get('/cars', catalog.listCars);
 router.get('/cars/:id', catalog.getCar);
 router.post('/contact', limitAuth, catalog.contact);
+router.post('/chat', limitAuth, catalog.chat);
 router.get('/auth/me', (req, res) => send(res, req.user));
 router.post('/auth/register', limitAuth, auth.register);
 router.post('/auth/login', limitAuth, auth.login);

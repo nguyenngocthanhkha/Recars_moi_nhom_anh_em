@@ -9,6 +9,7 @@ import Auth from '../pages/customer/auth/Auth';
 import Account from '../pages/customer/account/Account';
 import Admin from '../pages/admin/Admin';
 import Info from '../pages/customer/Info';
+import MapPage from '../pages/customer/MapPage';
 
 // Chọn trang theo URL; bố cục và xử lý của trang nằm trong các component riêng.
 export default function AppRoutes() {
@@ -20,6 +21,7 @@ export default function AppRoutes() {
   // Chọn thành phần giao diện tương ứng với trang chủ, xe, đặt xe hoặc tài khoản.
   let page;
   if (path === '/') page = <Home />;
+  else if (path === '/map') page = <MapPage />;
   else if (root === 'cars')
     page = id ? (
       <CarDetail key={`${id}-${params}`} id={id} params={params} />

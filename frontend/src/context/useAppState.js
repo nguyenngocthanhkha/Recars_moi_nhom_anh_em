@@ -12,6 +12,7 @@ const empty = {
   availability: [],
   user: null,
   paymentConfigured: false,
+  geminiConfigured: false,
 };
 
 // Dữ liệu lấy từ backend/MongoDB. Phiên đăng nhập nằm trong cookie HttpOnly.

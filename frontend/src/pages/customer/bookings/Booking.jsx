@@ -1,7 +1,8 @@
-import { Button, Empty, Field, Link, PageTitle } from '../../../components/common/UI';
+import { Button, Checkbox, Empty, Field, Link, PageTitle } from '../../../components/common/UI';
 import CostSummary from '../../../components/customer/CostSummary';
 import { today, dateAfter } from '../../../utils/booking';
 import useBooking from './useBooking';
+import { recarsPickupLocation } from '../../../constants/location';
 
 // Đơn được tạo sau khi kiểm tra lại ngày thuê và xung đột giữ xe.
 
@@ -74,14 +75,16 @@ export default function Booking({ id, params }) {
             <Field
               label="Địa điểm nhận xe"
               name="location"
-              defaultValue="Quy Nhơn"
+              value={recarsPickupLocation.address}
+              readOnly
               required
               maxLength={150}
             />
             <Field
               label="Địa điểm trả xe"
               name="dropoff"
-              defaultValue="Quy Nhơn"
+              value={recarsPickupLocation.address}
+              readOnly
               required
               maxLength={150}
             />
@@ -94,6 +97,14 @@ export default function Booking({ id, params }) {
                 ))}
               </select>
             </Field>
+          </div>
+          <div className="notice">
+            Đây là địa điểm mô phỏng phục vụ đồ án. Khách hàng tự đến nhận và trả xe tại{' '}
+            <strong>{recarsPickupLocation.address}</strong>. ReCars không hỗ trợ giao xe tận nơi.
+            {' '}
+            <Link to="/map" className="text-link">
+              Xem bản đồ
+            </Link>
           </div>
           {/* Hình thức có tài xế cần thông báo phí và quy tắc Admin phân công sau cọc. */}
           {mode === 'driver' && (
@@ -131,14 +142,13 @@ export default function Booking({ id, params }) {
             />
           </Field>
           {/* required buộc khách đồng ý chính sách trước khi gửi form. */}
-          <label className="checkbox">
-            <input type="checkbox" required />
+          <Checkbox required>
             Tôi đã đọc và đồng ý với{' '}
             <Link to="/policy" className="text-link">
               chính sách thuê xe
             </Link>
             .
-          </label>
+          </Checkbox>
           {/* Chỉ hiện đoạn này khi hook trả về thông báo lỗi. */}
           {error && (
             <p role="alert" className="error">

@@ -6,6 +6,7 @@ import Payment from '../models/Payment.js';
 import { syncBookingPayments } from './paymentSync.js';
 import { fail } from '../utils/http.js';
 import { text } from '../validators/input.js';
+import { pickupLocation } from '../config/pickupLocation.js';
 
 const DAY = 86400000;
 export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
@@ -57,6 +58,16 @@ export async function createBooking(body, user) {
   const start = text(body, 'start'),
     end = text(body, 'end');
   const { days, slots } = rentalDates(start, end);
+  const hasCarConflict = await Booking.exists({
+    carId,
+    holding: true,
+    slots: { $in: slots },
+  });
+  if (hasCarConflict)
+    fail(
+      409,
+      'Chiếc xe này đã có người đặt trong khoảng thời gian bạn chọn. Quý khách vui lòng xem và chọn xe khác.',
+    );
   // Unique index kiểm tra xung đột khi ghi, kể cả hai request chạy đồng thời.
   return Booking.create({
     _id: `RC-${randomUUID().slice(0, 8).toUpperCase()}`,
@@ -72,8 +83,8 @@ export async function createBooking(body, user) {
     ...calculateCost(car.price, days, mode),
     name: text(body, 'name', 2, 80),
     phone: text(body, 'phone'),
-    location: text(body, 'location'),
-    dropoff: text(body, 'dropoff'),
+    location: pickupLocation.address,
+    dropoff: pickupLocation.address,
     note: typeof body.note === 'string' ? body.note.slice(0, 1000) : '',
     expiresAt: new Date(Date.now() + 3 * DAY),
   });

@@ -28,6 +28,9 @@ export default function Account({ section = 'profile' }) {
     filter,
     setFilter,
     user,
+    avatar,
+    setAvatar,
+    selectAvatar,
     list,
     titles,
     saveProfile,
@@ -57,7 +60,9 @@ export default function Account({ section = 'profile' }) {
       <div className="account-layout">
         {/* Menu bên trái đổi giữa hồ sơ, đơn thuê, lịch sử và đánh giá. */}
         <aside className="panel account-nav">
-          <span className="avatar large">{user.name.charAt(0)}</span>
+          <span className="avatar large">
+            {avatar ? <img src={avatar} alt="" /> : user.name.charAt(0)}
+          </span>
           <h3>{user.name}</h3>
           <p className="muted small-text">{user.email}</p>
           {[
@@ -84,6 +89,31 @@ export default function Account({ section = 'profile' }) {
             <div className="panel">
               {/* Lưu họ tên và số điện thoại qua saveProfile trong useAccount.js. */}
               <form onSubmit={saveProfile}>
+                <input type="hidden" name="avatar" value={avatar} />
+                <div className="profile-avatar-editor">
+                  <span className="avatar large">
+                    {avatar ? <img src={avatar} alt="" /> : user.name.charAt(0)}
+                  </span>
+                  <div>
+                    <label htmlFor="profile-avatar">Ảnh đại diện</label>
+                    <input
+                      id="profile-avatar"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={selectAvatar}
+                    />
+                    {avatar && (
+                      <button
+                        className="btn ghost small"
+                        type="button"
+                        onClick={() => setAvatar('')}
+                      >
+                        Xóa ảnh
+                      </button>
+                    )}
+                    <small>JPG, PNG hoặc WebP · tối đa 5 MB</small>
+                  </div>
+                </div>
                 <div className="form-grid">
                   <Field
                     label="Họ và tên"

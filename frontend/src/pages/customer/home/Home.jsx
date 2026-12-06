@@ -1,5 +1,4 @@
-// Lấy ảnh banner và các thành phần có sẵn để ghép thành trang chủ.
-import { heroImage } from '../../../constants/data';
+// Lấy các thành phần có sẵn để ghép thành trang chủ.
 import { Icon, Link } from '../../../components/common/UI';
 import CarCard from '../../../components/customer/CarCard';
 import SearchForm from '../../../components/customer/SearchForm';
@@ -17,8 +16,18 @@ export default function Home() {
     <>
       {/* Banner dẫn đến danh sách xe, khung tìm kiếm truyền bộ lọc qua URL. */}
       <section className="hero">
-        {/* Đặt ảnh nền cho banner đầu trang. */}
-        <div className="hero-image" style={{ backgroundImage: `url(${heroImage})` }} />
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/recars-hero-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/recars-hero-driving.mp4" type="video/mp4" />
+        </video>
         <div className="container hero-content">
           <div className="hero-kicker">
             <span /> CHẠM ĐẾN NHỮNG HÀNH TRÌNH MỚI
@@ -45,8 +54,6 @@ export default function Home() {
         </div>
         <div className="hero-caption">
           QUY NHƠN & NHỮNG CUNG ĐƯỜNG MỚI
-          <br />
-          <span>ReCars travel collection · Ảnh minh họa</span>
         </div>
       </section>
       {/* Ghép form tìm xe có sẵn từ components/customer/SearchForm.jsx. */}
@@ -108,14 +115,14 @@ export default function Home() {
         <div className="container experience-grid">
           <div className="experience-photo">
             <img
-              src="https://images.unsplash.com/photo-1666739339626-0b4cdec04a24?auto=format&fit=crop&w=900&q=85"
-              alt="Hành trình qua những cung đường núi"
+              src="/recars-hero-poster.jpg"
+              alt="Chiếc xe trên cung đường lúc hoàng hôn"
               loading="lazy"
             />
             <span>
               Đi xa hơn.
               <br />
-              <em>Trải nghiệm nhiều hơn.</em>
+              <strong>Trải nghiệm nhiều hơn.</strong>
             </span>
           </div>
           <div>

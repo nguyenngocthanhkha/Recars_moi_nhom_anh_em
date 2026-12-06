@@ -5,7 +5,10 @@ export function errorHandler(error, req, res, next) {
   let message = error.message;
   if (error.code === 11000) {
     status = 409;
-    message = 'Dữ liệu đã tồn tại hoặc lịch xe/tài xế vừa được giữ. Vui lòng kiểm tra lại.';
+    const keyPattern = error.keyPattern || {};
+    message = keyPattern.carId
+      ? 'Chiếc xe này đã có người đặt trong khoảng thời gian bạn chọn. Quý khách vui lòng xem và chọn xe khác.'
+      : 'Lịch tài xế vừa được giữ. Quý khách vui lòng tải lại đơn và chọn tài xế khác.';
   } else if (['ValidationError', 'CastError', 'StrictModeError'].includes(error.name)) {
     status = 400;
     message = 'Dữ liệu không hợp lệ. Kiểm tra các trường vừa nhập.';

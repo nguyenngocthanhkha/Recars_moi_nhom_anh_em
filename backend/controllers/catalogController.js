@@ -8,6 +8,7 @@ import { expirePendingBookings, rentalDates } from '../services/bookingService.j
 import { fail, send } from '../utils/http.js';
 import { fields, text } from '../validators/input.js';
 import { sendContactEmail } from '../services/mail.js';
+import { answerReCarsChat } from '../services/chatService.js';
 
 // Public chỉ nhận xe/đánh giá hiển thị; đơn và khách hàng được lọc theo phiên.
 export async function bootstrap(req, res) {
@@ -68,6 +69,10 @@ export async function contact(req, res) {
     message: text(req.body, 'message', 10, 1000),
   });
   send(res, { message: 'Đã gửi lời nhắn đến nhóm ReCars.' });
+}
+
+export async function chat(req, res) {
+  send(res, await answerReCarsChat(text(req.body, 'message', 1, 1000)));
 }
 
 // API danh sách xe hỗ trợ bộ lọc và phân trang để dùng bằng Thunder Client.

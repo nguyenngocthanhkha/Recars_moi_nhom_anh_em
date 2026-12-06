@@ -1,4 +1,4 @@
-import { Empty, Field, PageTitle, Button } from '../../../components/common/UI';
+import { Button, Checkbox, Empty, Field, PageTitle } from '../../../components/common/UI';
 import CarCard from '../../../components/customer/CarCard';
 import SearchForm from '../../../components/customer/SearchForm';
 import useCars from './useCars';
@@ -22,7 +22,11 @@ export default function Cars({ params }) {
     page,
     setPage,
     onlyAvailable,
-    setOnlyAvailable,
+    changeAvailability,
+    hasDateRange,
+    availabilityLoading,
+    availabilityError,
+    retryAvailability,
     filtered,
     visibleCars,
     reset,
@@ -66,16 +70,17 @@ export default function Cars({ params }) {
               onChange={changeFilter(setMaxPrice)}
             />
           </Field>
-          <label className="checkbox">
-            <input
-              type="checkbox"
-              checked={onlyAvailable}
-              onChange={(e) => setOnlyAvailable(e.target.checked)}
-            />
+          <Checkbox
+            checked={onlyAvailable}
+            disabled={!hasDateRange}
+            onChange={changeAvailability}
+          >
             Chỉ xe có thể đặt
-          </label>
+          </Checkbox>
           <p className="muted small-text">
-            Tình trạng xe được kiểm tra theo ngày nhận và trả đã chọn.
+            {hasDateRange
+              ? 'Backend kiểm tra lịch xe theo ngày nhận và trả đã chọn.'
+              : 'Chọn ngày thuê ở phần tìm xe để lọc tình trạng còn trống.'}
           </p>
           <Button variant="outline" onClick={reset}>
             Xóa bộ lọc
@@ -97,7 +102,18 @@ export default function Cars({ params }) {
             </label>
           </div>
           {/* Có kết quả thì dựng thẻ xe; không có thì hiện lời nhắn và nút đặt lại. */}
-          {filtered.length ? (
+          {availabilityLoading ? (
+            <p className="notice" role="status">
+              Đang kiểm tra lịch xe theo ngày đã chọn…
+            </p>
+          ) : availabilityError ? (
+            <div className="notice" role="alert">
+              <p>{availabilityError}</p>
+              <Button variant="outline small" onClick={retryAvailability}>
+                Thử kiểm tra lại
+              </Button>
+            </div>
+          ) : filtered.length ? (
             <>
               <div className="car-grid listing-grid">
                 {visibleCars.map((car) => (

@@ -6,6 +6,7 @@ const userSchema = schema({
   name: requiredText,
   email: { ...requiredText, lowercase: true, unique: true, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
   phone,
+  avatar: { type: String, default: '', maxlength: 82 * 1024 },
   passwordHash: { type: String, required: true, select: false },
   role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
   active: { type: Boolean, default: true },

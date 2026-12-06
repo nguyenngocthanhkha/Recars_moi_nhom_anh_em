@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { matchesPaymentSearch } from '../../utils/payment';
 
-// Chỉ đọc giao dịch do backend ghi nhận; frontend không tự sửa kết quả VNPAY.
+// Chỉ đọc giao dịch do backend ghi nhận; frontend không tự sửa kết quả thanh toán.
 export default function usePayments() {
   // Lưu nội dung tìm kiếm, trạng thái giao dịch và trang danh sách đang xem.
   const { data } = useApp();
@@ -12,7 +13,7 @@ export default function usePayments() {
   const records = data.payments.filter(
     (item) =>
       (!status || item.status === status) &&
-      `${item.id} ${item.bookingId}`.toLowerCase().includes(search.toLowerCase()),
+      matchesPaymentSearch(item, search),
   );
   // Khi đổi bộ lọc thì quay về trang 1 để không rơi vào trang không có kết quả.
   const changeSearch = (event) => {

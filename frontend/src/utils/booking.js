@@ -41,3 +41,16 @@ export function isAvailable(bookings, carId, start, end, ignoreId) {
       end > order.start,
   );
 }
+
+// Doanh thu ghi nhận không tính đơn đã hủy hoặc đã hết hạn.
+export function recordedRevenue(orders) {
+  return orders.reduce(
+    (sum, order) =>
+      ['cancelled', 'expired'].includes(order.status)
+        ? sum
+        : sum +
+          (order.depositPaid ? order.deposit || 0 : 0) +
+          (order.balancePaid ? order.remaining || 0 : 0),
+    0,
+  );
+}
